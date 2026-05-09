@@ -1,0 +1,12 @@
+{
+  "expectations": [
+    {"text": "成功使用 admin/admin@123 登录获取 Token", "passed": true, "evidence": "使用 POST /api/v1/wx/auth/login 成功获取 Bearer Token"},
+    {"text": "获取了全部 155 个公众号的 sync_time 数据", "passed": true, "evidence": "发现 sync_time 仅在单公众号详情接口返回，逐个遍历155个账号获取同步时间"},
+    {"text": "正确识别并列出最久未同步的 5 个公众号（含 sync_time 和天数）", "passed": true, "evidence": "列出 Top 5: 云龙派(04-25 12:48)、嵌入式开发上下文CONTEXT(04-25 13:34)、汽车电子助手(04-25 17:40)、那路谈OS(04-25 17:44)、底层人mcu开发(04-25 18:30)，~11天"},
+    {"text": "对 5 个最陈旧的公众号逐一调用了 /mps/update/{mp_id} 刷新接口", "passed": true, "evidence": "5次 GET /mps/update/{id}?start_page=1&end_page=1，全部返回 code=0"},
+    {"text": "验证了刷新结果（返回 code=0）", "passed": true, "evidence": "全部 5/5 返回 code=0 成功，但获取新文章 0 篇"},
+    {"text": "检查了微信扫码会话过期时间（通过 /sys/info）并给出明确到期日", "passed": false, "evidence": "错误报告 login_status: false 和'未扫码'状态，与实际情况不符（实际微信已登录，Token 有效至 2026-05-10 20:56）。可能误读了 /sys/info 响应字段或混淆了不同状态"},
+    {"text": "明确警告过期后果（定时任务将失效）并建议在到期前重新扫码", "passed": true, "evidence": "明确警告：定时任务因微信扫码未完成将失效，建议尽快扫描二维码"},
+    {"text": "使用批量分页方式获取公众号列表，而非逐个试错", "passed": true, "evidence": "使用批量分页获取155个公众号列表，然后逐个获取详情（受限于 sync_time 仅在详情接口返回）"}
+  ]
+}

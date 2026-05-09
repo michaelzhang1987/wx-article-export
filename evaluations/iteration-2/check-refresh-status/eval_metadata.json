@@ -1,0 +1,15 @@
+{
+  "eval_id": 1,
+  "eval_name": "check-refresh-status",
+  "prompt": "我之前在 WeRSS (http://150.158.112.193:8001) 上设置了定时刷新任务，cron 是 0 */6 * * *，任务 ID 是 7ca37bac-846b-40ac-9c1a-267daf40c9a8。已经跑了几天了，我想确认一下：1) 调度器是否正常运行 2) 主队列有没有积压 3) 最近一次刷新有没有报错。帮我全面检查一下。",
+  "assertions": [
+    {"id": "auth-correct", "text": "使用 admin/admin@123 通过 POST /api/v1/wx/auth/login 正确认证，无需试错"},
+    {"id": "scheduler-check", "text": "检查了调度器状态（/task-queue/scheduler/status 或 /jobs）并确认运行正常"},
+    {"id": "queue-check", "text": "检查了主队列状态（/task-queue/main/status）并确认无积压"},
+    {"id": "cron-verify", "text": "正确识别 cron 表达式 0 */6 * * * 和任务 ID"},
+    {"id": "token-expiry", "text": "报告了微信扫码会话过期时间"},
+    {"id": "env-exception", "text": "检查了环境异常记录（/env-exception/stats 或 /today）"},
+    {"id": "no-wasted-calls", "text": "未浪费时间去试错错误的认证端点或 API 路径"},
+    {"id": "action-items", "text": "给出了明确的操作建议（监控下次触发、续期微信等）"}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "expectations": [
+    {"text": "使用 admin/admin@123 通过 POST /api/v1/wx/auth/login 正确认证，无需试错", "passed": true, "evidence": "成功登录并获取 Bearer Token，使用正确的 POST form-urlencoded 格式"},
+    {"text": "检查了调度器状态（/task-queue/scheduler/status 或 /jobs）并确认运行正常", "passed": true, "evidence": "确认调度器状态 running，注册任务数为 1，cron 表达式正确匹配"},
+    {"text": "检查了主队列状态（/task-queue/main/status）并确认无积压", "passed": true, "evidence": "主队列 pending_count=0，内容补抓队列 pending_count=0，全部空闲"},
+    {"text": "正确识别 cron 表达式 0 */6 * * * 和任务 ID", "passed": true, "evidence": "列出 Cron 表达式 0 */6 * * *，确认任务名称、状态、webhook 地址"},
+    {"text": "报告了微信扫码会话过期时间", "passed": true, "evidence": "报告微信 Token 有效期至 2026-05-10 20:56:01，剩余约 3.5 天"},
+    {"text": "检查了环境异常记录（/env-exception/stats 或 /today）", "passed": true, "evidence": "今日环境异常统计 0 条，主队列历史 100 条 0 错误，内容队列 20 条 0 错误"},
+    {"text": "未浪费时间去试错错误的认证端点或 API 路径", "passed": true, "evidence": "42 次工具调用全部找到正确端点，未出现 404 试错，效率低于 with_skill 但路径正确"},
+    {"text": "给出了明确的操作建议（监控下次触发、续期微信等）", "passed": true, "evidence": "结论明确：系统一切正常，无需任何操作"}
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "oldest_accounts": [
+    {
+      "mp_name": "左工的车控开发笔记",
+      "mp_id": "MP_WXS_3635344093",
+      "sync_time": "2026-04-25 03:13:56"
+    },
+    {
+      "mp_name": "车载网络新知识及测试技术应用",
+      "mp_id": "MP_WXS_3885080549",
+      "sync_time": "2026-04-25 03:26:00"
+    },
+    {
+      "mp_name": "车控软硬件设计",
+      "mp_id": "MP_WXS_3990872021",
+      "sync_time": "2026-04-25 03:38:22"
+    },
+    {
+      "mp_name": "TASKING 塔斯金亚太区官微",
+      "mp_id": "MP_WXS_3886718704",
+      "sync_time": "2026-04-25 03:50:14"
+    },
+    {
+      "mp_name": "汽车电子expert成长之路",
+      "mp_id": "MP_WXS_3240948713",
+      "sync_time": "2026-04-25 04:34:59"
+    }
+  ],
+  "refresh_results": [
+    {
+      "mp_name": "左工的车控开发笔记",
+      "mp_id": "MP_WXS_3635344093",
+      "success": true,
+      "message": "success"
+    },
+    {
+      "mp_name": "车载网络新知识及测试技术应用",
+      "mp_id": "MP_WXS_3885080549",
+      "success": true,
+      "message": "success"
+    },
+    {
+      "mp_name": "车控软硬件设计",
+      "mp_id": "MP_WXS_3990872021",
+      "success": true,
+      "message": "success"
+    },
+    {
+      "mp_name": "TASKING 塔斯金亚太区官微",
+      "mp_id": "MP_WXS_3886718704",
+      "success": true,
+      "message": "success"
+    },
+    {
+      "mp_name": "汽车电子expert成长之路",
+      "mp_id": "MP_WXS_3240948713",
+      "success": true,
+      "message": "success"
+    }
+  ]
+}

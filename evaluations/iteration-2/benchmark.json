@@ -1,0 +1,98 @@
+{
+  "skill_name": "wx-article-export",
+  "iteration": 2,
+  "configurations": [
+    {
+      "name": "with_skill",
+      "evals": [
+        {
+          "eval_id": 1,
+          "eval_name": "check-refresh-status",
+          "pass_rate": 1.0,
+          "passed": 8,
+          "total": 8,
+          "total_tokens": 46297,
+          "duration_ms": 370421
+        },
+        {
+          "eval_id": 2,
+          "eval_name": "local-export-workflow",
+          "pass_rate": 1.0,
+          "passed": 8,
+          "total": 8,
+          "total_tokens": 29364,
+          "duration_ms": 141333
+        },
+        {
+          "eval_id": 3,
+          "eval_name": "diagnose-stale-accounts",
+          "pass_rate": 1.0,
+          "passed": 8,
+          "total": 8,
+          "total_tokens": 42478,
+          "duration_ms": 415969
+        }
+      ],
+      "overall_pass_rate": 1.0,
+      "avg_tokens": 39380,
+      "avg_duration_ms": 309241
+    },
+    {
+      "name": "without_skill",
+      "evals": [
+        {
+          "eval_id": 1,
+          "eval_name": "check-refresh-status",
+          "pass_rate": 1.0,
+          "passed": 8,
+          "total": 8,
+          "total_tokens": 40637,
+          "duration_ms": 364044
+        },
+        {
+          "eval_id": 2,
+          "eval_name": "local-export-workflow",
+          "pass_rate": 0.875,
+          "passed": 7,
+          "total": 8,
+          "total_tokens": 34446,
+          "duration_ms": 84871
+        },
+        {
+          "eval_id": 3,
+          "eval_name": "diagnose-stale-accounts",
+          "pass_rate": 0.75,
+          "passed": 6,
+          "total": 8,
+          "total_tokens": 93388,
+          "duration_ms": 1484110
+        }
+      ],
+      "overall_pass_rate": 0.875,
+      "avg_tokens": 56157,
+      "avg_duration_ms": 644342
+    }
+  ],
+  "deltas": {
+    "pass_rate": {"with_skill": 1.0, "without_skill": 0.875, "delta": "+12.5%"},
+    "avg_tokens": {"with_skill": 39380, "without_skill": 56157, "delta": "-29.9%"},
+    "avg_duration_ms": {"with_skill": 309241, "without_skill": 644342, "delta": "-52.0%"}
+  },
+  "vs_iteration_1": {
+    "with_skill": {
+      "pass_rate": {"iteration_1": 1.0, "iteration_2": 1.0, "delta": "0%"},
+      "avg_tokens": {"iteration_1": 47887, "iteration_2": 39380, "delta": "-17.8%"},
+      "avg_duration_ms": {"iteration_1": 366947, "iteration_2": 309241, "delta": "-15.7%"}
+    },
+    "without_skill": {
+      "pass_rate": {"iteration_1": 0.75, "iteration_2": 0.875, "delta": "+12.5%"},
+      "avg_tokens": {"iteration_1": 62437, "iteration_2": 56157, "delta": "-10.1%"},
+      "avg_duration_ms": {"iteration_1": 568253, "iteration_2": 644342, "delta": "+13.4%"}
+    },
+    "deltas_comparison": {
+      "pass_rate_delta": {"iteration_1": "+25.0%", "iteration_2": "+12.5%", "note": "without_skill 基线提升，delta 收窄是预期内的"},
+      "token_delta": {"iteration_1": "-23.3%", "iteration_2": "-29.9%", "note": "skill 在 token 节省上持续改进"},
+      "duration_delta": {"iteration_1": "-35.4%", "iteration_2": "-52.0%", "note": "skill 在时间节省上显著提升，eval 3 节约 72%"}
+    }
+  }
+}

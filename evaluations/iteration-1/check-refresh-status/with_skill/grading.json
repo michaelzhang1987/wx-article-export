@@ -1,0 +1,12 @@
+{
+  "expectations": [
+    {"text": "使用 admin/admin@123 通过 POST /api/v1/wx/auth/login 正确认证，无需试错", "passed": true, "evidence": "首次调用 /api/v1/wx/auth/login 即成功获取 token，未出现认证错误"},
+    {"text": "检查了调度器状态（/task-queue/scheduler/status 或 /jobs）并确认运行正常", "passed": true, "evidence": "调用了 scheduler/status (running: true) 和 scheduler/jobs (1 job registered)"},
+    {"text": "检查了主队列状态（/task-queue/main/status）并确认无积压", "passed": true, "evidence": "报告 pending_count=0，全部历史 completed"},
+    {"text": "正确识别 cron 表达式 0 */6 * * * 和任务 ID", "passed": true, "evidence": "明确写出 cron 和任务 ID 7ca37bac，确认 mps_id=[] 覆盖全部 155 个公众号"},
+    {"text": "报告了微信扫码会话过期时间", "passed": true, "evidence": "报告 2026-05-10 20:56:01，剩余约 96 小时 / 4 天"},
+    {"text": "检查了环境异常记录（/env-exception/stats 或 /today）", "passed": true, "evidence": "调用了 /env-exception/stats (0 exceptions) 和 /env-exception/today (0 exceptions)"},
+    {"text": "未浪费时间去试错错误的认证端点或 API 路径", "passed": true, "evidence": "所有 14 个 API 调用路径均正确，无 404 或 401 重试"},
+    {"text": "给出了明确的操作建议（监控下次触发、续期微信等）", "passed": true, "evidence": "建议 1) 监控 06:00 触发 2) 5月10日前重新扫码 3) 每 1-2 天定期观察"}
+  ]
+}

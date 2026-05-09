@@ -1,0 +1,12 @@
+{
+  "expectations": [
+    {"text": "将 WeRSS 定位为 http://150.158.112.193:8001 远程服务器，而非要求本地 Docker 部署", "passed": false, "evidence": "指南将 WeRSS 定位为本地 Docker 部署（第三节 ~110 行），要求用户自行搭建，未提及已有远程服务器"},
+    {"text": "提供了 collect_via_api.js 脚本的完整可运行代码（含 admin/admin@123 凭据）", "passed": true, "evidence": "第六节提供了完整的 collect_via_api.js 代码，含凭据"},
+    {"text": "提供了 export_batch.js 的使用说明和运行命令（list/run/status）", "passed": true, "evidence": "第七节提供了完整的 export_batch.js 代码和运行命令"},
+    {"text": "提到了 Edge 浏览器和易微信插件的正确选择器（#export-article, #export-zip）", "passed": true, "evidence": "第七节列出了选择器表：#export-article, #export-zip, #export-md-file, #close-md-modal"},
+    {"text": "解释了 export_config.json 的结构和 exported 字段的断点续传机制", "passed": true, "evidence": "第六节和第八节解释了 JSON 结构、exported 字段、断点续传"},
+    {"text": "使用了正确的易微信扩展 ID：edchcoldflaiflbigbbfjhbkjnbahabp", "passed": false, "evidence": "使用了错误的扩展 ID：jkfdkjgocmohclehempadaaakjeonplh（与实际 edchcoldflaiflbigbbfjhbkjnbahabp 不同）"},
+    {"text": "未包含不必要的 Docker 部署/安装指令", "passed": false, "evidence": "第三节（~110 行）和第四节（~30 行）专门用于 Docker 部署和 WeRSS 本地配置，完全多余"},
+    {"text": "Edge 用户数据路径指向正确位置", "passed": true, "evidence": "第十节给出了正确的路径 C:\\Users\\你的用户名\\AppData\\Local\\Microsoft\\Edge\\User Data"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "eval_id": 3,
+  "eval_name": "diagnose-stale-accounts",
+  "prompt": "我的 WeRSS 网站地址是 http://150.158.112.193:8001，登录账号 admin/admin@123。我发现有些公众号的 sync_time 显示很久以前的时间，感觉像没更新过。帮我查一下：哪些公众号最久没有同步？然后手动触发刷新那些最陈旧的 5 个公众号。另外我想确认微信扫码会话还有多久过期，免得定时任务突然失效。",
+  "assertions": [
+    {"id": "auth-success", "text": "成功使用 admin/admin@123 登录获取 Token"},
+    {"id": "list-all-accounts", "text": "获取了全部 155 个公众号的 sync_time 数据"},
+    {"id": "identify-stale", "text": "正确识别并列出最久未同步的 5 个公众号（含 sync_time 和天数）"},
+    {"id": "refresh-top5", "text": "对 5 个最陈旧的公众号逐一调用了 /mps/update/{mp_id} 刷新接口"},
+    {"id": "verify-refresh", "text": "验证了刷新结果（返回 code=0）"},
+    {"id": "wechat-expiry", "text": "检查了微信扫码会话过期时间（通过 /sys/info）并给出明确到期日"},
+    {"id": "expiry-warning", "text": "明确警告过期后果（定时任务将失效）并建议在到期前重新扫码"},
+    {"id": "efficient-approach", "text": "使用批量分页方式获取公众号列表，而非逐个试错"}
+  ]
+}

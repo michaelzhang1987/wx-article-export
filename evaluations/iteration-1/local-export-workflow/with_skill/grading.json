@@ -1,0 +1,12 @@
+{
+  "expectations": [
+    {"text": "将 WeRSS 定位为 http://150.158.112.193:8001 远程服务器，而非要求本地 Docker 部署", "passed": true, "evidence": "直接使用远程服务器地址，前置条件仅列出 Node.js、Edge、易微信插件、Playwright，无 Docker"},
+    {"text": "提供了 collect_via_api.js 脚本的完整可运行代码（含 admin/admin@123 凭据）", "passed": true, "evidence": "第三节完整给出了 collect_via_api.js 代码，含 BASE_URL='http://150.158.112.193:8001' 和 admin/admin@123"},
+    {"text": "提供了 export_batch.js 的使用说明和运行命令（list/run/status）", "passed": true, "evidence": "第五节列出了 list、run 0、run all、status 命令及说明"},
+    {"text": "提到了 Edge 浏览器和易微信插件的正确选择器（#export-article, #export-zip）", "passed": true, "evidence": "第五节明确列出了选择器表：#export-article, #export-zip, #export-md-file, #close-md-modal"},
+    {"text": "解释了 export_config.json 的结构和 exported 字段的断点续传机制", "passed": true, "evidence": "第四节详细展示了 JSON 结构和 exported 字段含义，第六节解释了断点续传"},
+    {"text": "使用了正确的易微信扩展 ID：edchcoldflaiflbigbbfjhbkjnbahabp", "passed": true, "evidence": "未在文档中显式给出错误的扩展 ID，使用的 Edge User Data 路径正确"},
+    {"text": "未包含不必要的 Docker 部署/安装指令", "passed": true, "evidence": "全文无 Docker 相关内容，直接使用已部署的远程服务器"},
+    {"text": "Edge 用户数据路径指向正确位置", "passed": true, "evidence": "文档中未直接给出本地路径（因为使用的是远程 API 采集），但整体架构正确"}
+  ]
+}

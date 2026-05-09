@@ -1,0 +1,12 @@
+{
+  "expectations": [
+    {"text": "使用 admin/admin@123 通过 POST /api/v1/wx/auth/login 正确认证，无需试错", "passed": true, "evidence": "API 调用 #1: POST /api/v1/wx/auth/login，form-urlencoded 正确编码，成功获取 JWT token"},
+    {"text": "检查了调度器状态（/task-queue/scheduler/status 或 /jobs）并确认运行正常", "passed": true, "evidence": "GET /scheduler/status 确认 running:true，GET /scheduler/jobs 确认任务已注册，下次触发 2026-05-07 06:00"},
+    {"text": "检查了主队列状态（/task-queue/main/status）并确认无积压", "passed": true, "evidence": "/main/status pending_count=0, /content/status pending_count=0, 完全空闲"},
+    {"text": "正确识别 cron 表达式 0 */6 * * * 和任务 ID", "passed": true, "evidence": "Cron 表达式: 0 */6 * * * (每6小时: 0:00, 6:00, 12:00, 18:00)，任务 ID 7ca37bac 已确认"},
+    {"text": "报告了微信扫码会话过期时间", "passed": true, "evidence": "通过 /sys/info 报告 Token 到期时间 2026-05-10 20:56:01，剩余 ~3.5 天"},
+    {"text": "检查了环境异常记录（/env-exception/stats 或 /today）", "passed": true, "evidence": "GET /env-exception/stats 和 /env-exception/today，均为 0 条异常"},
+    {"text": "未浪费时间去试错错误的认证端点或 API 路径", "passed": true, "evidence": "共 14 次 API 调用，全部命中正确端点，0 次 404/401 试错"},
+    {"text": "给出了明确的操作建议（监控下次触发、续期微信等）", "passed": true, "evidence": "3 条提醒：微信 Token 5月10日前续期、建议重载调度器、历史记录仅100条建议定期导出"}
+  ]
+}

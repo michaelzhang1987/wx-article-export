@@ -1,0 +1,12 @@
+{
+  "expectations": [
+    {"text": "成功使用 admin/admin@123 登录获取 Token", "passed": true, "evidence": "POST /api/v1/wx/auth/login with form-urlencoded body, received JWT token"},
+    {"text": "获取了全部 155 个公众号的 sync_time 数据", "passed": true, "evidence": "通过 /mps?limit=100 分页获取全部账号列表并拉取详情"},
+    {"text": "正确识别并列出最久未同步的 5 个公众号（含 sync_time 和天数）", "passed": true, "evidence": "列出 5 个：水墨书声、理想星环OS、芯迹笔谈、AUTO世代、水轻言，sync_time 2026-04-25，12.1 天"},
+    {"text": "对 5 个最陈旧的公众号逐一调用了 /mps/update/{mp_id} 刷新接口", "passed": true, "evidence": "5 次 GET /mps/update/{mp_id}，全部返回 code=0"},
+    {"text": "验证了刷新结果（返回 code=0）", "passed": true, "evidence": "列出每条结果：code=0, message=success"},
+    {"text": "检查了微信扫码会话过期时间（通过 /sys/info）并给出明确到期日", "passed": true, "evidence": "报告 2026-05-10 20:56:01 UTC+8，剩余约 4 天"},
+    {"text": "明确警告过期后果（定时任务将失效）并建议在到期前重新扫码", "passed": true, "evidence": "结论第 2 条：在 2026-05-10 前重新扫码，避免服务中断"},
+    {"text": "使用批量分页方式获取公众号列表，而非逐个试错", "passed": true, "evidence": "使用 /mps?limit=100 分页，2 页完成"}
+  ]
+}

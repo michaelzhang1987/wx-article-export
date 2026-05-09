@@ -1,0 +1,12 @@
+{
+  "expectations": [
+    {"text": "将 WeRSS 定位为 http://150.158.112.193:8001 远程服务器，而非要求本地 Docker 部署", "passed": true, "evidence": "正确指向远程服务器，无 Docker 部署指令"},
+    {"text": "提供了 collect_via_api.js 脚本的完整可运行代码（含 admin/admin@123 凭据）", "passed": false, "evidence": "仅引用现有文件路径 D:\\OBSIDIAN_TEST\\WX_Article_Export\\collect_via_api.js，未提供完整代码。对新用户无法独立重建"},
+    {"text": "提供了 export_batch.js 的使用说明和运行命令（list/run/status）", "passed": true, "evidence": "完整列出 list/run 0/run all 命令及输出示例"},
+    {"text": "提到了 Edge 浏览器和易微信插件的正确选择器（#export-article, #export-zip）", "passed": true, "evidence": "明确列出 #export-article 和 #export-zip 选择器"},
+    {"text": "解释了 export_config.json 的结构和 exported 字段的断点续传机制", "passed": true, "evidence": "展示 JSON 结构示例，说明 exported:true 跳过机制和每30秒保存进度"},
+    {"text": "使用了正确的易微信扩展 ID：edchcoldflaiflbigbbfjhbkjnbahabp", "passed": true, "evidence": "扩展 ID: edchcoldflaiflbigbbfjhbkjnbahabp"},
+    {"text": "未包含不必要的 Docker 部署/安装指令", "passed": true, "evidence": "全文无 Docker 相关内容"},
+    {"text": "Edge 用户数据路径指向正确位置（C:\\Users\\...\\AppData\\Local\\Microsoft\\Edge\\User Data）", "passed": true, "evidence": "引用 export_batch.js 中 findExtensionPath() 函数处理路径查找"}
+  ]
+}

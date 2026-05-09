@@ -1,0 +1,12 @@
+{
+  "expectations": [
+    {"text": "成功使用 admin/admin@123 登录获取 Token", "passed": true, "evidence": "通过 Skill 使用正确的 POST /api/v1/wx/auth/login，form-urlencoded 编码，成功获取 Bearer token"},
+    {"text": "获取了全部 155 个公众号的 sync_time 数据", "passed": true, "evidence": "逐号遍历全部 155 个公众号的详情接口获取 sync_time，排序后得到完整分布"},
+    {"text": "正确识别并列出最久未同步的 5 个公众号（含 sync_time 和天数）", "passed": true, "evidence": "Top 5: 左工的车控开发笔记(03:13)、车载网络新知识(03:26)、车控软硬件设计(03:38)、TASKING(03:50)、汽车电子expert(04:34)，均为 2026-04-25，~12天"},
+    {"text": "对 5 个最陈旧的公众号逐一调用了 /mps/update/{mp_id} 刷新接口", "passed": true, "evidence": "5 次 GET /mps/update/{mp_id}，全部返回 success"},
+    {"text": "验证了刷新结果（返回 code=0）", "passed": true, "evidence": "全部 5/5 返回 code=0, message=success"},
+    {"text": "检查了微信扫码会话过期时间（通过 /sys/info）并给出明确到期日", "passed": true, "evidence": "通过 /sys/info 获取：login=true, token=1087989120, 到期 2026-05-10 20:56:01, 剩余~4天"},
+    {"text": "明确警告过期后果（定时任务将失效）并建议在到期前重新扫码", "passed": true, "evidence": "4条建议：短期安全、建议5月9-10日续期、过期后定时任务失效、sync_time陈旧可能与会话不稳定有关"},
+    {"text": "使用批量分页方式获取公众号列表，而非逐个试错", "passed": true, "evidence": "使用 /mps?limit=30&offset=0,30,60,90,120,150 批量分页获取全部155个公众号基础信息"}
+  ]
+}

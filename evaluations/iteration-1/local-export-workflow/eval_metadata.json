@@ -1,0 +1,15 @@
+{
+  "eval_id": 2,
+  "eval_name": "local-export-workflow",
+  "prompt": "我想把 WeRSS 上某个公众号（比如'人民日报'）的文章批量下载到本地，每篇文章保存为 Markdown 格式，图片也要打包下载。我现在用的是 Windows，装了 Edge 浏览器和易微信插件。告诉我完整的操作步骤，包括需要什么脚本、怎么配置。",
+  "assertions": [
+    {"id": "correct-server", "text": "将 WeRSS 定位为 http://150.158.112.193:8001 远程服务器，而非要求本地 Docker 部署"},
+    {"id": "script-code", "text": "提供了 collect_via_api.js 脚本的完整可运行代码（含 admin/admin@123 凭据）"},
+    {"id": "export-batch-usage", "text": "提供了 export_batch.js 的使用说明和运行命令（list/run/status）"},
+    {"id": "edge-plugin", "text": "提到了 Edge 浏览器和易微信插件的正确选择器（#export-article, #export-zip）"},
+    {"id": "config-structure", "text": "解释了 export_config.json 的结构和 exported 字段的断点续传机制"},
+    {"id": "correct-ext-id", "text": "使用了正确的易微信扩展 ID：edchcoldflaiflbigbbfjhbkjnbahabp"},
+    {"id": "no-docker-bloat", "text": "未包含不必要的 Docker 部署/安装指令"},
+    {"id": "edge-user-data", "text": "Edge 用户数据路径指向正确位置（C:\\Users\\...\\AppData\\Local\\Microsoft\\Edge\\User Data）"}
+  ]
+}

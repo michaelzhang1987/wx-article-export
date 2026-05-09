@@ -1,0 +1,81 @@
+{
+  "skill_name": "wx-article-export",
+  "iteration": 1,
+  "configurations": [
+    {
+      "name": "with_skill",
+      "evals": [
+        {
+          "eval_id": 1,
+          "eval_name": "check-refresh-status",
+          "pass_rate": 1.0,
+          "passed": 8,
+          "total": 8,
+          "total_tokens": 58613,
+          "duration_ms": 284150
+        },
+        {
+          "eval_id": 2,
+          "eval_name": "local-export-workflow",
+          "pass_rate": 1.0,
+          "passed": 8,
+          "total": 8,
+          "total_tokens": 28979,
+          "duration_ms": 91437
+        },
+        {
+          "eval_id": 3,
+          "eval_name": "diagnose-stale-accounts",
+          "pass_rate": 1.0,
+          "passed": 8,
+          "total": 8,
+          "total_tokens": 56070,
+          "duration_ms": 725255
+        }
+      ],
+      "overall_pass_rate": 1.0,
+      "avg_tokens": 47887,
+      "avg_duration_ms": 366947
+    },
+    {
+      "name": "without_skill",
+      "evals": [
+        {
+          "eval_id": 1,
+          "eval_name": "check-refresh-status",
+          "pass_rate": 0.75,
+          "passed": 6,
+          "total": 8,
+          "total_tokens": 64953,
+          "duration_ms": 402694
+        },
+        {
+          "eval_id": 2,
+          "eval_name": "local-export-workflow",
+          "pass_rate": 0.5,
+          "passed": 4,
+          "total": 8,
+          "total_tokens": 52901,
+          "duration_ms": 394360
+        },
+        {
+          "eval_id": 3,
+          "eval_name": "diagnose-stale-accounts",
+          "pass_rate": 1.0,
+          "passed": 8,
+          "total": 8,
+          "total_tokens": 69456,
+          "duration_ms": 907706
+        }
+      ],
+      "overall_pass_rate": 0.75,
+      "avg_tokens": 62437,
+      "avg_duration_ms": 568253
+    }
+  ],
+  "deltas": {
+    "pass_rate": {"with_skill": 1.0, "without_skill": 0.75, "delta": "+25.0%"},
+    "avg_tokens": {"with_skill": 47887, "without_skill": 62437, "delta": "-23.3%"},
+    "avg_duration_ms": {"with_skill": 366947, "without_skill": 568253, "delta": "-35.4%"}
+  }
+}

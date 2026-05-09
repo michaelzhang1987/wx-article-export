@@ -1,0 +1,12 @@
+{
+  "expectations": [
+    {"text": "成功使用 admin/admin@123 登录获取 Token", "passed": true, "evidence": "API 调用 #1: POST /api/v1/wx/auth/login，form-data 正确编码，成功获取 token"},
+    {"text": "获取了全部 155 个公众号的 sync_time 数据", "passed": true, "evidence": "翻页拉取全部 155 个公众号列表，逐一调用详情接口获取 sync_time（共 161 次 API 调用）"},
+    {"text": "正确识别并列出最久未同步的 5 个公众号（含 sync_time 和天数）", "passed": true, "evidence": "列出 5 个公众号：一名汽车电子硬件工程师、Autosar智能座舱 等，sync_time 均为 2026-04-24，距今 ~288h/12d"},
+    {"text": "对 5 个最陈旧的公众号逐一调用了 /mps/update/{mp_id} 刷新接口", "passed": true, "evidence": "5 次 GET /mps/update/{mp_id} 调用，全部返回 code=0"},
+    {"text": "验证了刷新结果（返回 code=0）", "passed": true, "evidence": "刷新后重新拉取详情，验证 sync_time 已更新为 1778094856"},
+    {"text": "检查了微信扫码会话过期时间（通过 /sys/info）并给出明确到期日", "passed": true, "evidence": "报告过期时间 2026-05-10 20:56:01，剩余 ~96h/4d"},
+    {"text": "明确警告过期后果（定时任务将失效）并建议在到期前重新扫码", "passed": true, "evidence": "风险评估：万一过期，任务仍会尝试运行但无法抓取新文章；建议 5月10日之前重新扫码"},
+    {"text": "使用批量分页方式获取公众号列表，而非逐个试错", "passed": true, "evidence": "使用 ?limit=30&offset=0,30,60,90,120,150 批量分页，共 6 次调用获取全部 155 个公众号"}
+  ]
+}
