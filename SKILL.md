@@ -1,6 +1,7 @@
 ---
 name: wx-article-export
 description: WeRSS (we-mp-rss) 微信公众号订阅助手全功能 API 操作。覆盖文章管理、公众号管理、消息任务/定时刷新、任务队列、系统监控、配置管理、RSS订阅源、认证管理、用户管理、导出工具等全部接口。同时支持通过 Edge + 易微信插件批量导出文章为 Markdown + 图片 ZIP。关键词：微信公众号、文章导出、WeRSS、易微信、Markdown、批量下载、mp.weixin.qq.com、消息任务、定时刷新、任务队列、公众号管理。
+user-invocable: true
 ---
 
 # WeRSS 微信公众号订阅助手 — 全功能 API Skill
